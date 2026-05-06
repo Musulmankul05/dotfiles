@@ -1,0 +1,128 @@
+@import "colors.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Liga SFMono Nerd Font", "JetBrainsMono Nerd Font", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Фон всей панели (оставляем прозрачным) */
+window#waybar {
+    background-color: alpha(#ffffff, 0);
+    color: @text;
+    transition-property: background-color;
+    transition-duration: .5s;
+    border-radius: 8px;
+    margin-top: 5px;
+
+}
+
+/* --- СОЗДАЕМ ОБЩИЕ БЛОКИ (ТАБЛЕТКИ) --- */
+.modules-left, .modules-center, .modules-right {
+    background-color: alpha(@secondary, 0.6); /* Общий фон для левой, правой частей и часов */
+    padding: 0 5px;
+}
+
+.modules-left {
+    border-radius: 8px 17px 17px 8px;
+}
+
+.modules-right {
+    border-radius: 17px 8px 8px 17px;
+}
+
+.modules-center {
+    border-radius: 14px;
+}
+
+
+/* --- МОДУЛИ ВНУТРИ БЛОКОВ --- */
+/* Убираем у них свой фон и отступы, чтобы они были частью общей таблетки */
+#workspaces, #mpris, #pulseaudio, #network, #battery, #tray, #cpu, #custom-cc, #custom-power, #custom-fedora, #language,#clock {
+    background-color: transparent; 
+    padding: 0 12px; /* Расстояние между иконками внутри блока */
+    margin: 0; /* Убираем внешние отступы */
+    color: @accent;
+}
+
+/* Часы (центр) */
+#clock {
+    font-weight: bold;
+    font-size: 19px;
+    color: @accent;
+    padding: 0 15px;
+}
+
+/* Ховеры (наведение мыши на системные иконки) */
+#pulseaudio:hover, #mpris:hover, #network:hover, #battery:hover, #cpu:hover, #language:hover, #custom-power:hover, #custom-cc:hover {
+    background-color: alpha(@accent, 0.2);
+    border-radius: 10px; /* Слегка скругляем выделение при наведении */
+}
+
+/* --- ВОРКСПЕЙСЫ --- */
+/* 1. Неактивные воркспейсы */
+#workspaces button {
+    padding: 0 8px;
+    color: alpha(@text, 0.6);
+    background-color: transparent;
+    border-radius: 15px;
+    margin: 3px 2px; /* Чуть отступаем от краев таблетки */
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 2. Наведение на воркспейс */
+#workspaces button:hover {
+    background: @secondary;
+    color: @accent;
+    box-shadow: inherit;
+    text-shadow: inherit;
+    padding: 0 15px;
+}
+
+/* 3. Активный воркспейс */
+#workspaces button.active {
+    background-color: @accent; 
+    color: @secondary;
+    padding: 0 25px;
+    border-radius: 15px;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 4. Срочный воркспейс (уведомления) */
+#workspaces button.urgent {
+    background-color: @alert;
+    color: @base;
+    padding: 0 15px;
+    animation: pulse 1.5s infinite; 
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 alpha(@alert, 0.7); }
+    70% { box-shadow: 0 0 0 10px alpha(@alert, 0); }
+    100% { box-shadow: 0 0 0 0 alpha(@alert, 0); }
+}
+
+/* --- ТРЕЙ --- */
+#tray menu {
+    background-color: alpha(@base, 0.9);
+    color: @text;
+    border-radius: 15px;
+}
+
+/* --- ИКОНКА ФЕДОРЫ --- */
+#custom-fedora {
+    font-size: 20px;
+    color: alpha(@accent, 0.8);
+    padding: 0 15px 0 8px; /* Делаем аккуратные отступы внутри левой таблетки */
+    border-radius: 50%;
+}
+
+#custom-fedora:hover {
+    color: @text;
+    background-color: alpha(@accent, 0.2);
+}

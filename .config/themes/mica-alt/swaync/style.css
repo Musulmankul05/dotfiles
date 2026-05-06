@@ -1,0 +1,558 @@
+@import url("colors.css");
+:root {
+  --hover-transition: var(--hover-tranistion);
+  --group-collapse-transition: var(--group-collapse-tranistion);
+}
+
+
+* {
+    outline: none;
+    font-family: "SF Pro Display", "Liga SFMono Nerd Font", sans-serif;
+    font-size: 18px;
+    text-shadow: none;
+    color: @text;
+}
+
+.close-button {
+  /* The notification Close Button */
+  background: inherit;
+  color: transparent;
+  text-shadow: none;
+  padding: 20px;
+  border-radius: 100%;
+  margin-top: 8px;
+  margin-right: 8px;
+  box-shadow: none;
+  border: none;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.close-button:hover {
+  box-shadow: none;
+  background: inherit;
+  border: none;
+}
+
+/* ========================================================= */
+/*          ТОЛЬКО УВЕДОМЛЕНИЯ (NOTIFICATIONS)               */
+/* ========================================================= */
+
+.notification-row {
+  background: transparent;
+  outline: none;
+  margin: 6px 0; /* Аккуратные отступы между пушами */
+  margin-right: 10px;
+}
+
+.notification-row .notification-background {
+  padding: 0;
+}
+
+/* Сама плашка уведомления (Стекло) */
+.notification-row .notification-background .notification {
+  background: @base;
+  border-radius: 18px; /* Сильное скругление в стиле macOS */
+  padding: 0;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+/* Ховер на само уведомление */
+.notification-row .notification-background .notification:hover {
+  background: #242424;
+  border: 1px solid #FFFFFF;
+}
+
+/* Контейнер с текстом и иконкой */
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 12px;
+  margin: 0;
+  background: #252525;
+  box-shadow: 0 0 15px rgba(0, 0, 0, .5);
+  border: 2px solid #5B5B5B;
+  border-radius: 18px;
+  color: @text;
+  transition: all 0.2s ease;
+}
+
+/* Подсветка при наведении мыши на текст */
+.notification-row .notification-background .notification .notification-default-action:hover {
+  background: #363636;
+}
+
+/* Убираем прямые углы у альтернативных действий */
+.notification-row .notification-background .notification .notification-default-action:not(:only-child) {
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  background: transparent;
+  border-radius: 18px;
+  padding: 0;
+}
+
+/* Картинка/Иконка приложения */
+.notification-row .notification-background .notification .notification-default-action .notification-content .image,
+.notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+  border-radius: 12px;
+  margin-right: 12px;
+}
+
+/* Фикс текста */
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box label {
+  filter: none;
+}
+
+/* Текст: Заголовок */
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-size: 15px;
+  font-weight: bold;
+  color: #FFFFFF; /* Выделяем заголовок акцентным цветом */
+  background: transparent;
+}
+
+/* Текст: Время */
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  font-size: 12px;
+  font-weight: bold;
+  color: alpha(@text, 0.6); /* Тусклое время */
+  background: transparent;
+  margin-right: 10px;
+}
+
+/* Текст: Описание */
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  font-size: 14px;
+  color: @text;
+  background: transparent;
+  margin-top: 4px;
+}
+
+/* --- КНОПКИ ДЕЙСТВИЙ ВНУТРИ УВЕДОМЛЕНИЯ --- */
+.notification-row .notification-background .notification .notification-action {
+  border: 1px solid #FFFFFF;
+  padding: 0;
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  background: transparent;
+  color: transparent;
+  border-radius: 0;
+  padding: 10px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: #000000;
+  color: transparent;
+}
+
+/* Скругляем нижние кнопки, чтобы они не вылезали за плашку */
+.notification-row .notification-background .notification .notification-action > button:first-child {
+  border-bottom-left-radius: 18px;
+}
+.notification-row .notification-background .notification .notification-action > button:last-child {
+  border-bottom-right-radius: 18px;
+}
+
+/* --- ГРУППЫ УВЕДОМЛЕНИЙ (СТОПКА) --- */
+.notification-group {
+  background: transparent;
+}
+
+.notification-group .notification-group-headers {
+  margin: 0 10px;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+  color: @text;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Кнопки "Свернуть" и "Закрыть все" в группе */
+.notification-group .notification-group-buttons .notification-group-close-all-button,
+.notification-group .notification-group-buttons .notification-group-collapse-button {
+  background: @secondary;
+  color: @text;
+  border-radius: 100px;
+  padding: 5px 12px;
+  margin: 5px;
+  transition: all 0.2s ease;
+}
+
+.notification-group .notification-group-buttons:hover {
+  background: #ff5555; /* Красный для кнопки закрытия */
+  color: @secondary;
+}
+
+.notification-group .notification-group-buttons:hover {
+  background: #FFFFFF;
+  color: @base;
+}
+
+/* Скрытые уведомления в стопке */
+.notification-group.collapsed .notification-row .notification {
+  background: @base; /* Делаем их более прозрачными, чтоб уходили на задний фон */
+  border: 1px solid #FFFFFF;
+}
+
+.notification-group.collapsed .notification-row:not(:last-child) .notification-action,
+.notification-group.collapsed .notification-row:not(:last-child) .notification-default-action {
+  opacity: 0.5;
+}
+
+.notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+  background: alpha(@base, 0.4);
+}
+
+/* ========================================================= */
+
+.control-center {
+  /* The Control Center which contains the old notifications + widgets */
+  background: #242424;
+  color: @text;
+  box-shadow: 0 0 24px rgba(0, 0, 0, .6);
+  border-radius: 32px;
+  padding: 0 20px;
+  /*border: 2px solid @accent;*/
+}
+
+.control-center .control-center-list-placeholder {
+  /* The placeholder when there are no notifications */
+  opacity: 0.1;
+}
+
+.control-center .control-center-list {
+  /* Drop Down List of notifications */
+  background: "transparent";
+}
+
+/*.control-center-list {
+  color: @blue;
+}*/
+
+
+.control-center .control-center-list .notification {
+  box-shadow: none;
+  background: #ffffff;
+}
+
+.control-center .control-center-list .notification .notification-default-action:hover,
+.control-center .control-center-list .notification .notification-action:hover {
+  /*Color of Notification in list when hovering*/
+  background-color: #505050;
+}
+
+/* TODO: ТОТ БЕСЯЧИЙ ФОН НА ВЕСЬ ЭКРАН */
+.blank-window {
+  /* Window behind control center and on all other monitors */
+  background: transparent;
+}
+
+.floating-notifications {
+  background: transparent;
+}
+
+.floating-notifications .notification {
+  box-shadow: none;
+}
+
+scale slider {
+  background-color: #ffffff;
+  box-shadow: none;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+scale slider:hover {
+  background-color: #ffffff;
+}
+
+scale trough {
+  background: alpha(#404040, 0.2);
+  margin: 0rem 1rem;
+  min-height: 8px;
+  min-width: 70px;
+
+}
+
+scale trough highlight {
+  background: #404040;
+}
+
+tooltip {
+    background-color: @base;
+}
+
+/*** Widgets ***/
+/* Buttons widget */
+.widget-buttons-grid {
+    font-size: 24px;
+    padding-top: 10px;
+    margin: 0px 6px;
+}
+
+.widget-buttons-grid > * {
+  font-size: 10rem;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild {
+  padding: 2px 10px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild:hover {
+  outline: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: #404040;
+   /* border: 2px solid @blue; */
+    min-width: 60px;
+    min-height: 30px;
+    padding: 6px;
+    margin: 0px 0px 0px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    outline: 2px solid #ffffff;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+    background: #ffffff;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:checked label {
+    color: @base;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked:hover {
+    background: #ffffff;
+}
+
+/* Mpris widget */
+:root {
+  --mpris-album-art-overlay: rgba(0, 0, 0, .45);
+  --mpris-button-hover: #ffffff;
+  --mpris-album-art-icon-size: 96px;
+  --mpris-album-art-shadow: none;
+}
+
+.widget-mpris {
+  /* The parent to all players */
+}
+
+.widget-mpris .widget-mpris-player {
+  margin: 30px 8px 0px 8px;
+  border-radius: var(--border-radius);
+  border: 2px solid #ffffff;
+  box-shadow: var(--mpris-album-art-shadow);
+}
+
+/*TODO: Blur effect*/
+.widget-mpris .widget-mpris-player .mpris-background {
+  filter: blur(14px);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 24px;
+  background-color: var(--mpris-album-art-overlay);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay button:hover {
+  /* The media player buttons (play, pause, next, etc...) */
+  background: var(--noti-bg-hover);
+  color: #303030;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  border-radius: var(--border-radius);
+  box-shadow: var(--mpris-album-art-shadow);
+  -gtk-icon-size: var(--mpris-album-art-icon-size);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
+  font-size: 1.1rem;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button {
+  /* Change player control buttons */
+  color: transparent;
+}
+
+box button.image-button {
+  min-height: 0px;
+  min-width: 0px;
+  padding: 0px;
+  margin: 0px;
+  opacity: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0px;
+}
+
+carouselindicatordots {
+  min-height: 0px;
+  min-width: 0px;
+  padding: 0px;
+  margin: 0px;
+  opacity: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0px;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button:hover {
+  background-color: var(--mpris-button-hover);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button:hover image {
+  color: #353535;
+}
+
+.widget-mpris > box > button:disabled {
+  /* Change player side buttons insensitive */
+  background-color: transparent;
+}
+
+/* Volume widget */
+.widget-volume {
+  background: transparent; /* Полупрозрачное стекло */
+ /* Тонкий акцентный контур */
+  border-radius: 18px; /* Пухлые маковские углы */
+  padding: 12px 20px;
+  margin: 10px 20px; /* Аккуратные отступы от краев панели */
+}
+
+/* Настройка иконки (солнышка) */
+.widget-volume label {
+  color: #ffffff; /* Цвет иконки под твои обои */
+  font-size: 24px;
+  margin-right: 15px; /* Отступ от самого ползунка */
+}
+
+/* Sink */
+.widget-volume > box > button {
+    background: @text_on_accent;
+}
+
+.widget-volume {
+  visible: none;
+}
+
+.widget-volume > box > button.toggle {
+  padding: 0 0 0 12px;
+}
+
+.widget-volume > box > button.toggle:hover {
+    outline: 2px solid #ffffff;
+}
+
+.widget-volume > box > button.toggle:checked {
+    background: #ffffff;
+    color: @base;
+    border: none;
+}
+
+.widget-volume > box > button.toggle:checked label {
+    color: #404040;
+}
+
+.per-app-volume {
+    padding: 4px 8px 8px 8px;
+    margin: 0px 8px 8px 8px;
+}
+
+/* Backlight widget */
+/* ========================================================= */
+/* ЯРКОСТЬ (BACKLIGHT)                                       */
+/* ========================================================= */
+.widget-backlight {
+  background: transparent; /* Полупрозрачное стекло */
+/* Тонкий акцентный контур */
+  border-radius: 18px; /* Пухлые маковские углы */
+  padding: 12px 20px;
+  margin: 10px 20px; /* Аккуратные отступы от краев панели */
+}
+
+/* Настройка иконки (солнышка) */
+.widget-backlight label {
+  color: #ffffff; /* Цвет иконки под твои обои */
+  font-size: 24px;
+  margin-right: 15px; /* Отступ от самого ползунка */
+}
+
+/* DND widget */
+.widget-dnd {
+    font-weight: 500;
+    margin: unset;
+    padding: 20px 15px 15px 15px;
+}
+.widget-dnd > switch {
+    font-size: initial;
+    border-radius: 100px;
+    background: #363636;
+    box-shadow: none;
+    padding: 0px;
+}
+.widget-dnd > switch:checked {
+    background: #464646;
+}
+.widget-dnd > switch slider {
+    background: #ffffff;
+    border-radius: 12px;
+    min-width: 18px;
+    min-height: 18px;
+}
+
+/* Title widget */
+.widget-title {
+    padding: unset;
+    margin: unset;
+    font-weight: 500;
+    padding: 15px;
+}
+.widget-title > label {
+    font-size: 1.5rem;
+}
+.widget-title > button {
+    color: #ffffff;
+}
+.widget-title > button:hover {
+    outline: 2px solid #ffffff;
+}
+
+.control-center-list-placeholder > * {
+  min-height: 0px;
+  min-width: 0px;
+  padding: 0px;
+  margin: 0px;
+  opacity: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0px;
+
+}
+
+scrollbar,
+scrollbar trough,
+scrollbar slider {
+    all: unset;
+    min-width: 0px;
+    min-height: 0px;
+    border: none;
+    background: transparent;
+}

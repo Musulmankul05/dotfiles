@@ -1,0 +1,123 @@
+@import "colors.rasi"
+
+* {
+	base00: #263238;
+	base01: #2E3C43;
+	base02: #314549;
+	base03: #546E7A;
+	base04: #B2CCD6;
+	base05: #EEFFFF;
+	base06: #EEFFFF;
+	base07: #FFFFFF;
+	base08: #F07178;
+	base09: #F78C6C;
+	base0A: #FFCB6B;
+	base0B: #C3E88D;
+	base0C: #89DDFF;
+	base0D: #82AAFF;
+	base0E: #C792EA;
+	base0F: #FF5370;
+
+	/*base0D: #00BCD4;*/
+
+	spacing: 0;
+	background-color: transparent;
+
+}
+
+window {
+	transparency: "real";
+	background-color: @base; /*base00 + CC (80% opacity)*/
+	border-radius: 24px;
+}
+
+mainbox {
+	children: [inputbar, message, mode-switcher, listview];
+	spacing: 30px;
+	padding: 30px 0;
+	border: 1px;
+	border-radius: 24px;
+}
+
+inputbar {
+	padding: 0 30px;
+	children: [prompt, textbox-prompt-colon, entry, case-indicator];
+}
+
+prompt {
+	text-color: @text;
+}
+
+textbox-prompt-colon {
+	expand: false;
+	str: ":";
+	margin: 0 1ch 0 0;
+	text-color: @accent;
+}
+
+entry {
+	text-color: @accent;
+}
+
+case-indicator {
+	text-color: @base0F;
+}
+
+button, textbox {
+	background-color: @accent-alpha;
+	text-color: @base07;
+	padding: 5px;
+}
+
+button selected {
+	background-color: @accent;
+}
+
+listview {
+	scrollbar: true;
+	margin: 0 10px 0 30px;
+}
+
+scrollbar {
+	background-color: @accent-alpha;
+	handle-color: @accent-alpha;
+	handle-width: 10px;
+	margin: 0 0 0 20px;
+    border-radius: 3px;
+}
+
+element {
+	padding: 5px;
+  spacing: 5px;
+	highlight: bold underline;
+	children: [element-icon, element-text];
+    border-radius: 10px;
+}
+element-text, element-icon {
+    text-color	     : inherit;
+	foreground-color : inherit;
+}
+
+element normal {
+	background-color: transparent;
+}
+
+element selected {
+	background-color: @accent ;
+}
+
+element alternate {
+	/*background-color: @base03;*/
+}
+
+element normal normal, element selected normal, element alternate normal {
+	text-color: @text;
+}
+
+element normal urgent, element selected urgent, element alternate urgent {
+	text-color: @text;
+}
+
+element normal active, element selected active, element alternate active {
+	text-color: @text;
+}

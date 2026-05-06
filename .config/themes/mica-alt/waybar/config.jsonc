@@ -1,0 +1,145 @@
+{
+  "layer": "top", // Панель всегда поверх окон
+  "position": "top", // Сверху
+  "height": 18, // Высота панели
+  "margin-top": 8, // Отступ от края экрана
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 15, // Расстояние между модулями
+
+  // Определяем порядок модулей
+  "modules-left": ["hyprland/workspaces", "mpris"],
+  "modules-center": ["custom/fedora"],
+  "modules-right": ["pulseaudio", "cpu", "group/sys", "battery","hyprland/language",
+           "clock", "custom/cc"],
+  "group/sys": {
+      "orientation": "horizontal",
+      "modules": [
+          "network",
+          "bluetooth",
+          "pulseaudio#microphone"
+      ]
+  },
+
+  // Настройка воркспейсов (делаем няшные кружочки как на скрине)
+  "hyprland/workspaces": {
+    "active-only": false,
+    "all-outputs": true,
+    "disable-scroll": true,
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "format": "{icon}",
+    "on-click": "activate",
+    "format-icons": {
+      "active": "", // Активный воркспейс
+      "default": ""
+    }
+  },
+
+  // Звук
+  "pulseaudio": {
+    "scroll-step": 1,
+    "format": "{icon} {volume}%",
+    "format-muted": " Muted",
+    "format-icons": {
+      "default": ["", "", ""] // Милые иконки громкости
+    },
+    "on-click": "pavucontrol" // Клик открывает микшер
+  },
+
+  // Сеть
+  "network": {
+    "tooltip": true,
+    "format-wifi": " ",
+    "rotate": 0,
+    "format-ethernet": "󰈀 ",
+    "tooltip-format": "Network: <big><b>{essid}</b></big>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
+    "format-linked": "󰈀 {ifname} (No IP)",
+    "format-disconnected": " 󰖪",
+    "tooltip-format-disconnected": "Disconnected",
+    "format-alt": " <span foreground='#ee5d5d'> {bandwidthDownBytes}</span>",
+    "interval": 2,
+},
+  "mpris": {
+      "dynamic-order": ["title"],
+      "format": "{player_icon}",
+      "format-paused": "{status_icon}",
+      "status-icons": {
+        "paused": ""
+      },
+      "player-icons": {
+        "default": ""
+      },
+      "max-length": 30
+    },
+
+  // Часы (по центру, как на референсах)
+  "clock": {
+    "format": "{:%H:%M}", // Формат времени, как на скрине
+    "tooltip-format": "<big>{:%d.%m.%Y}</big>"
+  },
+
+  "bluetooth": {
+    "format": "",
+    "format-connected": "󰂱",
+    "format-disabled": "󰂲",
+    "rotate": 0,
+    "format-connected-battery": "󰂱",
+    // "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device If this config option is not defined or none of the devices in the list are connected, it will fall back to showing the last connected device.
+    "tooltip-format": "{controller_alias}\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{icon} {device_battery_percentage}%"
+},
+
+  // Батарея
+  "battery": {
+    "states": {
+        "good": 95,
+        "warning": 30,
+        "critical": 20
+    },
+    "format": "{icon} {capacity}%",
+    "rotate": 0,
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-alt": "{time} {icon}",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  },
+
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "rotate": 0,
+    "format-source": " ",
+    "format-source-muted": " ",
+    "on-click": "pavucontrol -t 4",
+    "on-click-middle": "/home/kyokino/.config/hyprdots/scripts/volumecontrol.sh -i m",
+    "on-scroll-up": "/home/kyokino/.config/hyprdots/scripts/volumecontrol.sh -i i",
+    "on-scroll-down": "/home/kyokino/.config/hyprdots/scripts/volumecontrol.sh -i d",
+    "tooltip-format": "{format_source} {source_desc} // {source_volume}%",
+    "scroll-step": 5
+},
+
+  // Трей (значки приложений на фоне)
+  "tray": {
+    "icon-size": 18,
+    "spacing": 10
+  },
+  "hyprland/language": {
+    "format": "{short}"
+  },
+  "cpu": {
+    "format": "  {usage}%",
+    "on-click": "kitty btop"
+  },
+  "custom/fedora": {
+    "format": "󰣇", // Это иконка Федоры из Nerd Fonts
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  },
+  "custom/cc": {
+    "format": "󱗼 ",
+    "on-click": "swaync-client -t -sw",
+    "tooltip": false
+  }
+}

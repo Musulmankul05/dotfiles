@@ -1,0 +1,45 @@
+[config]
+wallpaper_set = false
+mode = "vibrant"
+chroma_multiplier = 1.5
+neutral_chroma_multiplier = 0.6
+
+[scheme]
+chroma = 1.5
+
+[templates.waybar]
+input_path = "~/.config/matugen/waybar.css"
+output_path = "~/.config/waybar/colors.css"
+
+[templates.kitty]
+input_path = "~/.config/matugen/kitty.conf"
+output_path = "~/.config/kitty/colors.conf"
+
+[templates.cava]
+input_path = "~/.config/matugen/cava.ini"
+output_path = "~/.config/cava/config"
+
+[templates.rofi]
+input_path = "~/.config/matugen/rofi.rasi"
+output_path = "~/.config/rofi/colors.rasi"
+
+[templates.hyprland]
+input_path = '~/.config/matugen/matugen-hyprland.conf'
+output_path = '~/.config/hypr/matugen-hyprland.conf'
+
+# Hyprlock
+[templates.hyprlock]
+input_path = '~/.config/matugen/matugen-hyprlock.conf'
+output_path = '~/.config/hypr/hyprlock/matugen-hyprlock.conf'
+
+[templates.swaync]
+input_path = "~/.config/matugen/swaync.css"
+output_path = "~/.config/swaync/colors.css"
+
+[templates.wofi]
+input_path = "~/.config/matugen/wofi.css"
+output_path = "~/.config/wofi/colors.css"
+
+[templates.telegram]
+input_path = '~/.config/matugen/telegram.tdesktop-theme'
+output_path = '~/.config/telegram/theme.tdesktop-theme'

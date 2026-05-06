@@ -1,0 +1,32 @@
+/* Делаем фон самого окна невидимым, чтобы осталась только наша плашка */
+window {
+    background: transparent;
+}
+
+/* Главная плашка (Окошко) */
+#osd {
+    background: rgb(45, 45, 45); /* Темно-серый полупрозрачный фон, как в Waybar */
+    border-radius: 24px;                /* Сильное закругление под "таблетку" */
+    border: 1px solid rgb(100, 100, 100); /* Едва заметная рамка для объема */
+    padding: 8px 16px;                 /* Отступы внутри плашки */ 
+}
+
+/* Иконка (динамик, солнце и т.д.) */
+image {
+    margin-right: 16px;
+    color: #ffffff; /* Цвет иконки */
+}
+
+/* Фон полоски (пустая часть) */
+progressbar {
+    min-height: 10px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.15); /* Полупрозрачная пустая линия */
+    border: none;
+}
+
+/* Заполненная часть полоски */
+progressbar > trough > progress {
+    background: #ffffff;  /* Голубой акцент, как кружок на твоем Waybar */
+    border-radius: 20%;
+}

@@ -1,0 +1,7 @@
+/* Максимальный Glassmorphism */
+@define-color base {{colors.surface.default.hex}}; /* 25% непрозрачности для фона */
+@define-color text {{colors.on_surface.default.hex}};
+@define-color text-alt {{colors.on_surface_variant.default.hex}};
+@define-color accent {{colors.primary.default.hex}};
+@define-color accent-alpha {{colors.primary.default.hex}}; /* 40% прозрачности для рамок */
+@define-color secondary {{colors.secondary_container.default.hex}}; /* 20% для виджетов */

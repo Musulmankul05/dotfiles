@@ -1,0 +1,125 @@
+{
+  "layer": "top", // Панель всегда поверх окон
+  "position": "top", // Сверху
+  "height": 18, // Высота панели
+  "margin-top": 8, // Отступ от края экрана
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 6, // Расстояние между модулями
+
+  // Определяем порядок модулей
+  "modules-left": ["custom/fedora", "clock", "mpris"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["group/sys", "custom/cc", "custom/power"],
+  "group/sys": {
+      "orientation": "horizontal",
+      "modules": [
+          "network",
+          "pulseaudio",
+          "cpu",
+          "hyprland/language",
+          "battery"
+      ]
+  },
+
+  // Настройка воркспейсов (делаем няшные кружочки как на скрине)
+  "hyprland/workspaces": {
+    "active-only": false,
+    "all-outputs": true,
+    "disable-scroll": true,
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "format": "{icon}",
+    "on-click": "activate",
+    "format-icons": {
+      "1": "", // Неактивные воркспейсы
+      "2": "",
+      "3": "",
+      "4": "",
+      "urgent": "",
+      "active": "", // Активный воркспейс
+      "default": ""
+    }
+  },
+
+  // Звук
+  "pulseaudio": {
+    "scroll-step": 1,
+    "format": "{icon} {volume}%",
+    "format-muted": " Muted",
+    "format-icons": {
+      "default": ["", "", ""] // Милые иконки громкости
+    },
+    "on-click": "pavucontrol" // Клик открывает микшер
+  },
+
+  "mpris": {
+    "dynamic-order": ["title"],
+    "format": "{player_icon} {dynamic}",
+    "format-paused": "{status_icon} <i>{dynamic}</i>",
+    "status-icons": {
+      "paused": ""
+    },
+    "player-icons": {
+      "default": ""
+    },
+    "max-length": 40
+  },
+
+  // Сеть
+  "network": {
+    "format-wifi": " {bandwidthDownBytes}", // Иконка вайфая
+    "format-ethernet": " {ifname}",
+    "format-disconnected": "⚠ Disconnected",
+    "on-click": "kitty nmtui" // Клик открывает Kitty для настройки сети
+  },
+
+  // Часы (по центру, как на референсах)
+  "clock": {
+    "format": "{:%H:%M}", // Формат времени, как на скрине
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  // Батарея
+  "battery": {
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-alt": "{icon} {time}",
+    "format-icons": ["", "", "", "", ""] // Милые иконки батареи
+  },
+
+  // Трей (значки приложений на фоне)
+  "tray": {
+    "icon-size": 18,
+    "spacing": 10,
+    "show-passive-items": true
+  },
+  "hyprland/language": {
+    "format": "  {short}"
+  },
+  "cpu": {
+    "format": "  {usage}%",
+    "on-click": "kitty btop"
+  },
+  "custom/fedora": {
+    "format": "󰣇", // Это иконка Федоры из Nerd Fonts
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  },
+  "custom/cc": {
+    "format": " ",
+    "on-click": "swaync-client -t -sw",
+    "tooltip": false
+  },
+  "custom/power": {
+    "tooltip": false,
+    "on-click": "wlogout -p layer-shell &",
+    "format": "⏻",
+  }
+}

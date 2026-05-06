@@ -1,0 +1,209 @@
+@import "colors.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Liga SFMono Nerd Font", "JetBrainsMono Nerd Font", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Фон всей панели (оставляем прозрачным) */
+window#waybar {
+    background-color: transparent;
+    color: @text;
+    transition-property: background-color;
+    transition-duration: .5s;
+    border-radius: 8px;
+    margin-top: 5px;
+
+}
+
+/* --- СОЗДАЕМ ОБЩИЕ БЛОКИ (ТАБЛЕТКИ) --- */
+.modules-left, .modules-center, .modules-right {
+    margin: 6px 8px;
+}
+
+
+.modules-right > * {
+    color: #dddddd;
+    border-radius: 10px;
+    background: #434343;
+}
+
+.modules-center {
+}
+
+.modules-left {
+    background: transparent;
+}
+
+
+/* --- МОДУЛИ ВНУТРИ БЛОКОВ --- */
+/* Убираем у них свой фон и отступы, чтобы они были частью общей таблетки */
+#workspaces, 
+#pulseaudio, 
+#network, 
+#battery, 
+#tray, 
+#cpu, 
+#bluetooth, 
+#custom-cc, 
+#custom-fedora,
+#window,
+#language, 
+#clock
+{
+    background-color: transparent; 
+    padding: 0 8px; /* Расстояние между иконками внутри блока */
+    margin: 0; /* Убираем внешние отступы */
+}
+
+/* Часы (центр) */
+#clock {
+    font-weight: bold;
+    font-size: 19px;
+    color: #dddddd;
+    padding: 0 15px;
+}
+
+/* Ховеры (наведение мыши на системные иконки) */
+#pulseaudio:hover, #custom-cava:hover, #battery:hover, #cpu:hover, #custom-cc:hover {
+    background-color: #565656;
+    border-radius: 10px; /* Слегка скругляем выделение при наведении */
+}
+
+/* --- ВОРКСПЕЙСЫ --- */
+/* 1. Неактивные воркспейсы */
+
+#workspaces {
+   background: #434343;
+   border-radius: 10px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #252525;
+    background-color: transparent;
+    border-radius: 10px;
+    padding-right: 10px;
+    margin: 3px 3px; /* Чуть отступаем от краев таблетки */
+
+}
+
+/* 2. Наведение на воркспейс */
+#workspaces button:hover {
+    background: transparent;
+    color: @text;
+    box-shadow: inherit;
+    text-shadow: inherit;
+}
+
+#custom-pomodoro {
+    background: #434343;
+    border-radius: 10px;
+    padding: 0 15px;
+}
+
+#mpris {
+    background: #434343;
+    border-radius: 10px;
+    padding: 0 20px;
+}
+
+#mpris:hover {
+    background: #565656
+}
+
+#custom-pomodoro.work {
+    background: #C21717;
+}
+
+#custom-pomodoro.break {
+    background: #A3C217
+}
+
+/* 3. Активный воркспейс */
+#workspaces button.active {
+    background-color: transparent;
+    color: @accent;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    text-shadow: 0px 0px 4px rgba(0, 0, 0, .7);
+}
+
+/* 4. Срочный воркспейс (уведомления) */
+#workspaces button.urgent {
+    background-color: @alert;
+    color: #252525;
+    animation: pulse 1.5s infinite; 
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 alpha(@alert, 0.7); }
+    70% { box-shadow: 0 0 0 10px alpha(@alert, 0); }
+    100% { box-shadow: 0 0 0 0 alpha(@alert, 0); }
+}
+
+/* --- ИКОНКА ФЕДОРЫ --- */
+#custom-fedora {
+    background: #434343;
+    font-size: 23px;
+    color: #ffffff;
+    padding: 0 20px 0 12px; /* Делаем аккуратные отступы внутри левой таблетки */
+    border-radius: 10px;
+}
+
+#custom-fedora:hover {
+    color: @text;
+    background-color: #565656;
+}
+
+
+/* Свои */
+
+#custom-cc {
+    padding-left: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    color: #434343;
+    font-size: 1.5rem;
+}
+
+#custom-cc:hover {
+    color: #434343;
+    background-color: #BBBBBB;
+}
+
+#network:hover, #pulseaudio.microphone:hover, #bluetooth:hover {
+    background-color: #262626;
+    border-radius: 0;
+     /* Слегка скругляем выделение при наведении */
+
+}
+
+#network {
+    color: #ee5d5d;
+    padding: 0 12px 0 2px;
+}
+
+#network:hover {
+    border-radius: 10px 0 0 10px;
+}
+
+#bluetooth {
+    color: #acf190;
+    padding: 0 10px;
+}
+
+#pulseaudio.microphone {
+    color: #6d77d6;
+    padding: 0 3px 0 11px;
+}
+
+#pulseaudio.microphone:hover {
+    border-radius: 0 10px 10px 0;
+}

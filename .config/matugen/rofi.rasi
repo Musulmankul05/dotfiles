@@ -1,0 +1,9 @@
+* {
+    base: {{colors.surface.default.hex}}40; /* Очень прозрачный основной фон */
+    base-solid: {{colors.surface.default.hex}};
+    text: {{colors.on_surface.default.hex}};
+    text-alt: {{colors.on_surface_variant.default.hex}}99; /* Тусклый текст */
+    accent: {{colors.primary.default.hex}}99;
+    accent-alpha: {{colors.primary.default.hex}}4d; /* Полупрозрачный акцент для выделения кнопок (30%) */
+    secondary: {{colors.secondary_container.default.hex}}26; /* Едва заметный фон для поиска */
+}

@@ -1,0 +1,7 @@
+/* Максимальный Glassmorphism */
+@define-color base #101510; /* 25% непрозрачности для фона */
+@define-color text #e0e4db;
+@define-color text-alt #c1c9be;
+@define-color accent #9cd49f;
+@define-color accent-alpha #9cd49f; /* 40% прозрачности для рамок */
+@define-color secondary #3a4b3a; /* 20% для виджетов */
